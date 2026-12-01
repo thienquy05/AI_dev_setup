@@ -139,6 +139,7 @@ Installer column: **script** = installed by `install.sh`; **account** = synced f
 | modern-web-guidance | plugin, [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | script (Claude Code + Codex) | Searchable guidance on current HTML, CSS and client-side JS platform patterns (dialogs, popovers, forms, view transitions, Core Web Vitals). Technical only; it sets no visual style. |
 | unslop | plugin `unslop@heydamir`, [heydamir/unslop](https://github.com/heydamir/unslop) (CC BY 4.0) | script (Claude Code: plugin; Codex: skill in `~/.agents/skills/`) | Restyles an **existing** screen that looks AI-generated. Audits it against a list of tells (purple gradients, glows, emoji icons, tracked-caps labels, uneven spacing), proposes a five-line direction and waits for approval, then fixes it in nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion. Keeps the product's sections and content. `/unslop <screen or URL>` (Codex: `$unslop`). Works in the project's own stack. Live-site snapshots and the optional story video need the Playwright npm package in the project, and the video also needs ffmpeg (section 1). The license requires crediting the author; story videos carry a credit. If an old copy sits in `~/.claude/skills/unslop`, delete it or it shadows the plugin. |
 | figma | plugin `figma@claude-plugins-official` (official, [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide)); remote MCP `https://mcp.figma.com/mcp` | script (Claude Code: plugin; Codex: `--with-connectors`) | Figma's own MCP server: reads designs into code (`get_design_context` as React + Tailwind, `get_variable_defs`, `get_screenshot`, `get_metadata`) and writes to the canvas (free during the beta). Authorize on first use. **Limits:** Starter plans and View/Collab seats get 6 tool calls a month; Dev/Full seats on paid plans get per-minute limits. The account-synced `design` plugin also bundles a Figma connector (`plugin:design:figma`) pointing at the same server; keep one of them enabled to avoid duplicate tools. |
+| 21st | plugin `21st@21st`, [21st-dev/claude-code-plugin](https://github.com/21st-dev/claude-code-plugin) (Apache-2.0) | script (Claude Code) | 21st.dev UI components: find, generate, build, explore, review and publish project-aware React/shadcn UI. Skills `/21st:21st-ui-build`, `/21st:21st-ui-explore`, `/21st:21st-ui-review`, `/21st:21st-registry`, `/21st:21st-design-sync`, `/21st:21st-cli-use`, `/21st:21st-ai`, plus the remote 21st MCP server (`https://21st.dev/api/mcp`), which needs `API_KEY_21ST` in the environment (key from 21st.dev). |
 | excalidraw | remote MCP, `https://mcp.excalidraw.com/mcp` | account (Claude Code), script `--with-connectors` (Codex) | Create diagrams and whiteboard drawings. |
 | design | plugin | account | Skills: accessibility-review (WCAG 2.1 AA), design-critique, design-handoff, design-system, research-synthesis, user-research, ux-copy. Bundles connectors for Figma, Asana, Intercom, Linear, Notion, Slack, Atlassian (each needs authorization). |
 
@@ -195,7 +196,7 @@ Codex-only install: `./install.sh --codex` (add `--with-connectors` for remote s
 |---|---|---|
 | core | ponytail, ECC, context7, shared `AGENTS.md` | `code-review` (Codex has built-in `/review`), `claude-md-management`, `claude-code-setup`, `codex` bridge plugin (Claude Code only), account-synced plugins |
 | dev | playwright, chrome-devtools, token-optimizer, github (with token); vercel via `--with-connectors` | `feature-dev`, `plugin-dev`, `supabase`, `engineering` plugin |
-| design | magic, ui-ux-pro-max skill, hallmark skill pack, modern-web-guidance, unslop skill; figma, excalidraw via `--with-connectors` | `design` plugin |
+| design | magic, ui-ux-pro-max skill, hallmark skill pack, modern-web-guidance, unslop skill; figma, excalidraw via `--with-connectors` | `design` plugin, `21st` plugin |
 | video | remotion skill pack | `ffmpeg-llm`, `watch-video`, `video-to-code-skill` (claude.ai account only) |
 | audio | elevenlabs via `--with-connectors` | `transcribe-so` plugin |
 | docs | pdf; claude-docs, google-drive, goodnotes via `--with-connectors` | `pdf-viewer`, Anthropic built-in skills |
@@ -239,6 +240,8 @@ claude plugin install modern-web-guidance@googlechrome --scope user
 claude plugin marketplace add heydamir/unslop
 claude plugin install unslop@heydamir --scope user
 claude plugin install figma@claude-plugins-official --scope user
+claude plugin marketplace add 21st-dev/claude-code-plugin
+claude plugin install 21st@21st --scope user
 
 # video
 npx -y skills add remotion-dev/skills -g -a claude-code -s '*' -y
@@ -313,7 +316,7 @@ Items that only work once present in a config file. `install.sh` writes them; ma
 | Key | Purpose |
 |---|---|
 | `enabledPlugins` | enables `ponytail@ponytail`, `code-review@claude-plugins-official`, `codex@openai-codex`, `ecc@ecc`; plugins from other categories are enabled by `claude plugin install` |
-| `extraKnownMarketplaces` | declares marketplaces: ponytail, anthropic-agent-skills, ecc, openai-codex, ruflo, ui-ux-pro-max-skill, googlechrome, heydamir |
+| `extraKnownMarketplaces` | declares marketplaces: ponytail, anthropic-agent-skills, ecc, openai-codex, ruflo, ui-ux-pro-max-skill, googlechrome, heydamir, 21st |
 | `sandbox.excludedCommands` | `["codex"]`, lets the Codex plugin run outside the sandbox |
 | `model`, `effortLevel` | defaults `opus` / `high`, applied only when unset |
 
