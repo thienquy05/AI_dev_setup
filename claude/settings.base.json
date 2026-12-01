@@ -32,12 +32,6 @@
         "repo": "openai/codex-plugin-cc"
       }
     },
-    "ruflo": {
-      "source": {
-        "source": "github",
-        "repo": "ruvnet/ruflo"
-      }
-    },
     "ui-ux-pro-max-skill": {
       "source": {
         "source": "github",

@@ -5,7 +5,7 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-ALL_CATEGORIES="dev design video audio docs agents security"
+ALL_CATEGORIES="dev design video audio docs security"   # ruflo is opt-in: --ruflo
 
 # ---------------------------------------------------------------------------
 # Catalogue. One entry per line:  category|type|name|value
@@ -68,18 +68,18 @@ docs|cmcp|pdf|npx -y @modelcontextprotocol/server-pdf --stdio
 docs|remote|claude-docs|https://api.anthropic.com/v1/pages/mcp
 docs|remote|google-drive|https://drivemcp.googleapis.com/mcp/v1
 docs|remote|goodnotes|https://claude-mcp-api.ml.goodnotes.com/mcp
-agents|market|ruflo|ruvnet/ruflo
-agents|plugin|ruflo-core@ruflo|
-agents|plugin|ruflo-console@ruflo|
-agents|plugin|ruflo-mods@ruflo|
-agents|cmcp|ruflo|npx -y ruflo@latest mcp start
+ruflo|market|ruflo|ruvnet/ruflo
+ruflo|plugin|ruflo-core@ruflo|
+ruflo|plugin|ruflo-console@ruflo|
+ruflo|plugin|ruflo-mods@ruflo|
+ruflo|cmcp|ruflo|npx -y ruflo@latest mcp start
 security|plugin|security-guidance@claude-plugins-official|
 security|plugin|claude-security@claude-plugins-official|
 '
 
 DO_CLAUDE=1; DO_CODEX=1
 DO_PLUGINS=1; DO_MCP=1; DO_CONFIG=1
-NO_ECC=0; WITH_CONNECTORS=0; DRY=0
+NO_ECC=0; WITH_CONNECTORS=0; RUFLO=0; DRY=0
 SELECTED=""   # empty = all categories
 
 usage() {
@@ -91,7 +91,7 @@ Targets (default: both)
   --codex               set up Codex only (app, CLI and IDE extension share ~/.codex/config.toml)
 
 Categories (default: core + every category). Passing any category flag installs core + only those.
-  --dev --design --video --audio --docs --agents --security
+  --dev --design --video --audio --docs --security
   --list                print the catalogue per category and exit
 
 Parts (default: all)
@@ -102,6 +102,7 @@ Parts (default: all)
 Extras
   --no-ecc              skip Everything Claude Code (ecc@ecc is installed by default as part of core)
   --with-connectors     add remote OAuth connectors of the selected categories to Codex
+  --ruflo               also install ruflo (opt-in; ruflo-core hooks every Bash call with npm exec ruflo@latest)
   --dry-run             print commands, change nothing
   -h, --help
 
@@ -116,15 +117,16 @@ for a in "$@"; do
   case "$a" in
     --claude) DO_CODEX=0 ;;
     --codex) DO_CLAUDE=0 ;;
-    --dev|--design|--video|--audio|--docs|--agents|--security) add_cat "${a#--}" ;;
+    --dev|--design|--video|--audio|--docs|--security) add_cat "${a#--}" ;;
     --plugins-only) DO_MCP=0; DO_CONFIG=0 ;;
     --mcp-only) DO_PLUGINS=0; DO_CONFIG=0 ;;
     --config-only) DO_PLUGINS=0; DO_MCP=0 ;;
     --no-ecc) NO_ECC=1 ;;
     --with-connectors) WITH_CONNECTORS=1 ;;
+    --ruflo) RUFLO=1 ;;
     --dry-run) DRY=1 ;;
     --list)
-      for c in core $ALL_CATEGORIES; do
+      for c in core $ALL_CATEGORIES ruflo; do
         echo "[$c]"; echo "$CATALOGUE" | awk -F'|' -v c="$c" '$1==c && $2!="market" {printf "  %-7s %s %s\n",$2,$3,$4}'
       done
       exit 0 ;;
@@ -134,6 +136,7 @@ for a in "$@"; do
 done
 [ -z "$SELECTED" ] && SELECTED="$ALL_CATEGORIES"
 SELECTED="core $SELECTED"
+[ "$RUFLO" = 1 ] && SELECTED="$SELECTED ruflo"
 
 FAILED=()
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
