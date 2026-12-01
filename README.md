@@ -135,6 +135,7 @@ Installer column: **script** = installed by `install.sh`; **account** = synced f
 | magic | MCP, `@magicuidesign/mcp` | script | Magic UI component library: look up and generate animated React/Tailwind components. |
 | ui-ux-pro-max | plugin, [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | script (Claude Code) | UI/UX design intelligence skill: searchable databases of 79 styles, 192 palettes, 74 font pairings, 25 chart types and 22 stack guidelines (React, Next.js, Vue, Svelte, SwiftUI, Flutter, Tailwind, shadcn/ui and others). Requires Python 3. Codex: installed by the script as a skill in `~/.agents/skills/` (`npx -y ui-ux-pro-max-cli init --ai universal --global`). |
 | hallmark | skill, [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT, by Together AI) | script (Claude Code + Codex, user scope) | Anti-AI-slop design skill for building new pages. Deals three themes from a catalogue of 50, builds the page around the visitor's job, then lints it in a real browser (`sloplint --render`: contrast, focus rings, phone layout, invented facts, empty frames) and has a fresh-context reviewer sign off. `/hallmark <prompt>` (Codex: `$hallmark`), `/hallmark redesign <path>` (keeps content and wiring), `/hallmark audit <path>` (report only), or say *custom* to drop the themes. Output is self-contained HTML/CSS and is not framework-aware by default. Optional extras: browser checks need `npm i -g puppeteer-core` and Chrome; AI image generation needs `TOGETHER_API_KEY` (not set up here). Only invoked on new designs or when named, so it does not touch existing pages unprompted. |
+| 21st | plugin `21st@21st`, [21st-dev/claude-code-plugin](https://github.com/21st-dev/claude-code-plugin) (Apache-2.0) | script (Claude Code) | 21st.dev UI components: find, generate, build, explore, review and publish project-aware React/shadcn UI. Skills `/21st:21st-ui-build`, `/21st:21st-ui-explore`, `/21st:21st-ui-review`, `/21st:21st-registry`, `/21st:21st-design-sync`, `/21st:21st-cli-use`, `/21st:21st-ai`, plus the remote 21st MCP server (`https://21st.dev/api/mcp`), which needs `API_KEY_21ST` in the environment (key from 21st.dev). |
 | excalidraw | remote MCP, `https://mcp.excalidraw.com/mcp` | account (Claude Code), script `--with-connectors` (Codex) | Create diagrams and whiteboard drawings. |
 | design | plugin | account | Skills: accessibility-review (WCAG 2.1 AA), design-critique, design-handoff, design-system, research-synthesis, user-research, ux-copy. Bundles connectors for Figma, Asana, Intercom, Linear, Notion, Slack, Atlassian (each needs authorization). |
 
@@ -191,7 +192,7 @@ Codex-only install: `./install.sh --codex` (add `--with-connectors` for remote s
 |---|---|---|
 | core | ponytail, ECC, context7, shared `AGENTS.md` | `code-review` (Codex has built-in `/review`), `claude-md-management`, `claude-code-setup`, `codex` bridge plugin (Claude Code only), account-synced plugins |
 | dev | playwright, chrome-devtools, token-optimizer, github (with token); vercel via `--with-connectors` | `feature-dev`, `plugin-dev`, `supabase`, `engineering` plugin |
-| design | magic, ui-ux-pro-max skill, hallmark skill pack, modern-web-guidance; excalidraw via `--with-connectors` | `design` plugin |
+| design | magic, ui-ux-pro-max skill, hallmark skill pack, modern-web-guidance; excalidraw via `--with-connectors` | `design` plugin, `21st` plugin |
 | video | remotion skill pack | `ffmpeg-llm`, `watch-video`, `video-to-code-skill` (claude.ai account only) |
 | audio | elevenlabs via `--with-connectors` | `transcribe-so` plugin |
 | docs | pdf; claude-docs, google-drive, goodnotes via `--with-connectors` | `pdf-viewer`, Anthropic built-in skills |
@@ -232,6 +233,8 @@ claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope user
 npx -y skills add nutlope/hallmark -g -a claude-code -s '*' -y
 claude plugin marketplace add GoogleChrome/modern-web-guidance
 claude plugin install modern-web-guidance@googlechrome --scope user
+claude plugin marketplace add 21st-dev/claude-code-plugin
+claude plugin install 21st@21st --scope user
 
 # video
 npx -y skills add remotion-dev/skills -g -a claude-code -s '*' -y
@@ -304,7 +307,7 @@ Items that only work once present in a config file. `install.sh` writes them; ma
 | Key | Purpose |
 |---|---|
 | `enabledPlugins` | enables `ponytail@ponytail`, `code-review@claude-plugins-official`, `codex@openai-codex`, `ecc@ecc`; plugins from other categories are enabled by `claude plugin install` |
-| `extraKnownMarketplaces` | declares marketplaces: ponytail, anthropic-agent-skills, ecc, openai-codex, ruflo, ui-ux-pro-max-skill, googlechrome |
+| `extraKnownMarketplaces` | declares marketplaces: ponytail, anthropic-agent-skills, ecc, openai-codex, ruflo, ui-ux-pro-max-skill, googlechrome, 21st |
 | `sandbox.excludedCommands` | `["codex"]`, lets the Codex plugin run outside the sandbox |
 | `model`, `effortLevel` | defaults `opus` / `high`, applied only when unset |
 

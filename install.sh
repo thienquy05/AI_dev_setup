@@ -52,6 +52,8 @@ design|cskill|ui-ux-pro-max|npx -y ui-ux-pro-max-cli init --ai universal --globa
 design|agentskill|hallmark|nutlope/hallmark
 design|market|googlechrome|GoogleChrome/modern-web-guidance
 design|plugin|modern-web-guidance@googlechrome|
+design|market|21st|21st-dev/claude-code-plugin
+design|plugin|21st@21st|
 design|cmarket|googlechrome|GoogleChrome/modern-web-guidance
 design|cplugin|modern-web-guidance@googlechrome|
 design|remote|excalidraw|https://mcp.excalidraw.com/mcp
