@@ -50,6 +50,12 @@
         "repo": "GoogleChrome/modern-web-guidance"
       }
     },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    },
     "21st": {
       "source": {
         "source": "github",
