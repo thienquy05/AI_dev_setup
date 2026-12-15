@@ -10,16 +10,17 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 - A repo's rules file may tighten any rule here; it may loosen only the Project defaults.
 
 ## Working agreement
-- If a requirement is unclear and the answer changes what gets built, ask (the code and docs come first).
-  Otherwise take the conventional choice and say which one you took.
 - Prefer the smallest change that solves the problem. Do not refactor unrelated code.
 - Confirm before anything hard to reverse or outward-facing: force-push, deleting data,
-  publishing, sending messages, spending money.
+  publishing, sending messages, spending money. Merging your own PR on green is pre-approved (see Git).
 - Never commit secrets. Use `.env` files (git-ignored) and commit `.env.example` instead.
-- Once the owner approves a plan, carry it out end to end without checking in at each step; a plan that names
-  commits or a PR counts as asking for them. Stop only when stuck: a blocker, a check you cannot fix, or a
-  decision the plan does not cover. Research it first (code, docs, context7, web), then ask with the options
-  and your recommendation. Hard rules and the confirmations above still apply.
+- Once the owner approves a plan, carry it out to the end without checking in; a plan that names commits or a
+  PR counts as asking for them. When something is unclear or stuck (a blocker, a failing check, a decision the
+  plan does not cover), look in the code and docs, then research (context7, web), take the best-supported
+  option and say which one you took and why. Ask only when research leaves real doubt or the step needs one
+  of the confirmations above.
+- When the owner decides something, record it, dated, where the repo keeps decisions (its rules file or
+  decision log). A newer decision replaces the older one it conflicts with; do not keep both.
 - Run checks, spikes and live tests yourself; hand one to the owner only when permissions block you.
 - When asking the owner to approve something, quote its ids exactly from the latest tool output.
 
@@ -29,7 +30,9 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 
 ## Git
 - Work on a feature branch. Never push directly to `main`/`master`.
-- Small, focused commits with a clear message. Only commit or push when asked.
+- Small, focused commits with a clear message. Commit, push and open a PR when asked or when an approved plan
+  includes it. Merge your own PR once CI is green, without asking; with no CI, the checks under Verification
+  count. Team repos and other people's repos keep their own review and merge rules.
 - Commands never wait on stdin or a prompt (`git commit -m` or `-F <file>`); give long runs an explicit timeout.
 
 ## Workspace and leakage (hard rules)
