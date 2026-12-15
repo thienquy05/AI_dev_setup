@@ -14,9 +14,9 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 - Confirm before anything hard to reverse or outward-facing: force-push, deleting data,
   publishing, sending messages, spending money. Merging your own PR on green is pre-approved (see Git).
 - Never commit secrets. Use `.env` files (git-ignored) and commit `.env.example` instead.
-- Once the owner approves a plan, carry it out to the end without checking in. When something is unclear or stuck (a blocker, a failing check, a decision the
-  plan does not cover), look in the code and docs, then research (context7, web), take the best-supported
-  option and say which one you took and why. Ask only when research leaves real doubt or the step needs one
+- Once the owner approves a plan, carry it out to the end without checking in. When something is unclear or
+  stuck (a blocker, a failing check, a decision the plan does not cover), look in the code and docs, then
+  research (context7, web), take the best-supported option and say which one you took and why. Ask only when research leaves real doubt or the step needs one
   of the confirmations above.
 - When the owner decides something, record it, dated, where the repo's rules file says decisions live (else in
   the rules file). A newer decision replaces the older one it conflicts with; do not keep both.
@@ -39,9 +39,8 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
   timeout through the tool's timeout option, not a `timeout` wrapper, so hook-matched commands stay bare.
 
 ## Workspace and leakage (hard rules)
-- Repos live in one parent folder (`~/projects`); agents are launched there, unless a repo's rules file names its own
-  launch folder (for example for its hooks). Its `AGENTS.md` routes each repo to
-  its rules file in `~/projects/.agents/<repo>/`. Read that file before working in the repo.
+- Repos live in one parent folder (`~/projects`); agents are launched there, unless a repo's rules file names its
+  own launch folder (for example for its hooks). The workspace `AGENTS.md` routes each repo to its rules file in `~/projects/.agents/<repo>/`. Read that file before working in the repo.
 - Agent files never enter a repo: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `.claude/`, `.codex/`, `.agents/`,
   process docs, agent notes. They go in `~/projects/.agents/<repo>/`. The global git ignore from
   `install.sh` blocks these names; never `git add -f` them. Exception: a repo the workspace `AGENTS.md` marks as
