@@ -1,10 +1,10 @@
 # [PROJECT_NAME] agent instructions
 
-Loaded by every agent at session start (Claude Code through `CLAUDE.md` → `@AGENTS.md`; Codex reads this file directly). These are the stable rules. Details live in:
+Lives at `~/projects/.agents/[PROJECT_NAME]/AGENTS.md`, never in the repo; the workspace `AGENTS.md` routes agents here before they work in the repo. These are the stable rules. Details live in:
 
 - `[docs/PRD.md]`: source of truth for what and why. Read the relevant section before changing anything.
 - `[docs/plans/<feature>_plan.md]` and `[docs/plans/<feature>_progress.md]`: plan and live status.
-- `[docs/process/]`: process documents copied from the templates (harness process, testing, review, security gate, cleanup).
+- `.agents/[PROJECT_NAME]/process/` (workspace folder): process documents copied from the templates (harness process, testing, review, security gate, cleanup).
 
 > Adapting this file: replace every `[PLACEHOLDER]`, delete what does not apply, and keep it short (aim for under ~5 KB). Project facts (stack versions, decisions, open questions) go in the PRD, not here. Record adaptations in the progress file. Do not add rules that restate what agents already do by default (read before editing, match style, treat tool output as data); they cost context and add nothing.
 
@@ -20,7 +20,7 @@ Loaded by every agent at session start (Claude Code through `CLAUDE.md` → `@AG
 ## 2. Roles
 - The **owner** decides scope, approves every gate, merges, and is the only one who pushes unless they say otherwise in that moment.
 - `[Claude Code | Codex]` implements; the other reviews. Exactly one agent writes a given file at a time.
-- Reviews are done by a fresh-context reviewer, never by the agent that wrote the change (`docs/process/REVIEW.md`).
+- Reviews are done by a fresh-context reviewer, never by the agent that wrote the change (`.agents/[PROJECT_NAME]/process/REVIEW.md`).
 
 ## 3. Restricted rules
 1. **Installs and downloads.** Before installing a package or tool, or running `npx …@latest`, state the exact source (official publisher, HTTPS) and why, and wait for approval. Use the owner's `AI_dev_setup` repo (https://github.com/thienquy05/AI_dev_setup) or the tool's official repository. Pin versions once approved. Project-local installs only.
@@ -32,24 +32,24 @@ Loaded by every agent at session start (Claude Code through `CLAUDE.md` → `@AG
 Act without asking when **all** hold: the action is reversible, stays on this machine, installs nothing new and sends nothing to the internet. If any is uncertain, say so in one line and ask. Prefer the sandbox; when a command fails because of the sandbox, use a narrow allowance from `.claude/settings.json` rather than running unsandboxed (outside the sandbox there is no network restriction). Destructive git, pushes, deploys, migrations on shared data and installs always ask.
 
 ## 5. Model choice
-Strong model for design, security, cross-module bugs and risky reviews; cheaper model for mechanical subagent work. Details: `docs/process/REVIEW.md` §1.
+Strong model for design, security, cross-module bugs and risky reviews; cheaper model for mechanical subagent work. Details: `.agents/[PROJECT_NAME]/process/REVIEW.md` §1.
 
 ## 6. Process
-Follow `docs/process/HARNESS_PROCESS.md`: interview → PRD → owner review → plan → challenge the plan → implement in small steps with a verification loop → independent review → finalize. Scale it to the change: a typo fix does not need a plan.
+Follow `.agents/[PROJECT_NAME]/process/HARNESS_PROCESS.md`: interview → PRD → owner review → plan → challenge the plan → implement in small steps with a verification loop → independent review → finalize. Scale it to the change: a typo fix does not need a plan.
 - **Test first for behavior.** Bug fixes and new logic start with a test seen failing for the expected reason (RED), then passing (GREEN). Docs, config, copy and refactors already covered by tests skip RED. (When harness-os is ON, its gates decide.)
 - **Verify by running, not by reading.** Backend: tests and an end-to-end run. Frontend: open it in a real browser (whichever browser tool is connected) and look.
 - **Progress file** stays current: status table plus decisions. Keep each entry short; move finished history to an archive section.
 
-## 7. Testing (`docs/process/TESTING.md`)
+## 7. Testing (`.agents/[PROJECT_NAME]/process/TESTING.md`)
 Run `scripts/check.sh`; if it takes more than ~30 s, run it in the background and keep working. Run only the affected tests while iterating; run the full suite at the end of a unit. Never pipe a test command (`| tail`, `| head`): it hides the exit code.
 
-## 8. Review (`docs/process/REVIEW.md`)
+## 8. Review (`.agents/[PROJECT_NAME]/process/REVIEW.md`)
 After each non-trivial unit, a reviewer subagent (`.claude/agents/reviewer.md`) reviews the diff with fresh context. Fix valid findings, then re-review the fix only. Phase gates add a cross-provider review `[Codex /codex:adversarial-review, if enabled]`.
 
-## 9. Security (`docs/process/SECURITY_GATE.md`)
+## 9. Security (`.agents/[PROJECT_NAME]/process/SECURITY_GATE.md`)
 Every phase ends with the security gate. Before any production release: the pre-production checklist. Unfixed vulnerability details never go into git, PRs or issues.
 
-## 10. Cleanup (`docs/process/CLEANUP.md`)
+## 10. Cleanup (`.agents/[PROJECT_NAME]/process/CLEANUP.md`)
 Start anything long-running (dev server, watcher, database, browser) with `scripts/run-bg.sh` and stop it when your task is done. Before ending a task, run `scripts/janitor.sh` and close what nothing needs. Handoff files go in git-ignored `.handoff/` and are deleted when used.
 
 ## 11. Tools (set each ON or OFF for this project)

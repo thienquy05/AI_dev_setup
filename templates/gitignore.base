@@ -10,22 +10,6 @@
 secrets/
 credentials*.json
 
-# Agent tool state (may hold memory databases, transcripts or local paths)
-.handoff/
-.claude/settings.local.json
-.claude/proven-config.json
-.claude/.proven-config-version
-.claude/.cc-writes/
-.claude/worktrees/
-.claude-flow/
-.swarm/
-.hive-mind/
-agentdb.rvf*
-ruvector.db
-graphify-out/
-.playwright-mcp/
-.codex/
-
 # Caches, build output, test output
 .cache/
 node_modules/
