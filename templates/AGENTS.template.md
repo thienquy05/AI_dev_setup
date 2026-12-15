@@ -29,7 +29,7 @@ Lives at `~/projects/.agents/[PROJECT_NAME]/AGENTS.md`, never in the repo; the w
 4. **Research before asking.** If the repo or PRD does not answer a question, research it and take the best-supported option, saying which; ask only when real doubt remains. Open product questions go to the PRD open-questions table with a proposed default. Estimates are marked `~`.
 
 ## 4. Autonomy: act, or flag
-Act without asking when **all** hold: the action is reversible, stays on this machine, installs nothing new and sends nothing to the internet. If any is uncertain, say so in one line and ask. Prefer the sandbox; when a command fails because of the sandbox, use a narrow allowance from `.claude/settings.json` rather than running unsandboxed (outside the sandbox there is no network restriction). Pushes, PRs and merges under rule 2 are pre-approved. Destructive git, deploys, migrations on shared data and installs always ask.
+Once a plan is approved, complete it under the global autonomy rule (owner, 2026-12-15). Resolve uncertainty through code, documentation and research; ask only when real doubt remains or a confirmation rule applies. Respect sandbox restrictions: prefer the sandbox; when a command fails because of the sandbox, use a narrow allowance from `.claude/settings.json` rather than running unsandboxed (outside the sandbox there is no network restriction). Pushes, PRs and merges under rule 2 are pre-approved. Destructive git, deploys, migrations on shared data and installs always ask.
 
 ## 5. Model choice
 Strong model for design, security, cross-module bugs and risky reviews; cheaper model for mechanical subagent work. Details: `.agents/[PROJECT_NAME]/process/REVIEW.md` §1.

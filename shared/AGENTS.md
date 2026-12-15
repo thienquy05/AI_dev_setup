@@ -7,12 +7,15 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 ## How to weigh these rules
 - Hard rules: secrets, confirmations, git, and the project's own privacy, install and security rules. Follow them exactly.
 - Everything else is a default. If you are confident another approach is better and at least as safe, use it and say why in one line.
-- A repo's rules file may tighten any rule here; it may loosen only the Project defaults.
+- Repo rules may tighten global rules and override Project defaults. An explicit, dated owner authorization may grant
+  a scoped exception to another rule; it covers only the named actions, data and destinations. Do not infer more.
 
 ## Working agreement
 - Prefer the smallest change that solves the problem. Do not refactor unrelated code.
-- Confirm before anything hard to reverse or outward-facing: force-push, deleting data,
-  publishing, sending messages, spending money. Merging your own PR on green is pre-approved (see Git).
+- Confirm before force-pushing, deleting user or shared data, publishing content or packages, sending messages,
+  spending money or deploying to production, unless the owner explicitly authorized that action and scope.
+  Public research, the Git operations pre-approved under Git, and cleanup of disposable files made for the task
+  need no confirmation. Never put private project data in research queries.
 - Never commit secrets. Use `.env` files (git-ignored) and commit `.env.example` instead.
 - Once the owner approves a plan, carry it out to the end without checking in. When something is unclear or
   stuck (a blocker, a failing check, a decision the plan does not cover), look in the code and docs, then
@@ -30,11 +33,12 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 
 ## Git
 - Work on a feature branch. Never push directly to `main`/`master`.
-- Small, focused commits with a clear message. Commit, push and open a PR when asked or when an approved plan
-  includes it. Merge your own PR once CI is green and the required review has no open findings, without asking;
-  with no CI, the Verification checks must have been run and passed. Confirm first when the merge deploys to
-  production or publishes a package. Team repos and other people's repos keep their own review and merge rules;
-  if those rules are unknown, do not merge.
+- Small, focused commits with a clear message. In owner-controlled repos, for work the owner asked for or approved,
+  committing, pushing a feature branch, opening a PR and merging your own PR are pre-approved (owner, 2026-12-15).
+  Merge only when required reviews have no open findings and CI passes on the current PR head; with no CI, run and
+  pass the applicable Verification checks yourself. Phase-gate PRs also need the owner's gate approval. Production
+  deploys and package publishes still need confirmation. Team repos and other people's repos follow their own
+  rules; when those are unknown, do not merge.
 - Commands never wait on stdin or a prompt (`git commit -m` or `-F <file>`); give long runs an explicit
   timeout through the tool's timeout option, not a `timeout` wrapper, so hook-matched commands stay bare.
 
@@ -43,7 +47,8 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
   own launch folder (for example for its hooks). The workspace `AGENTS.md` routes each repo to its rules file in `~/projects/.agents/<repo>/`. Read that file before working in the repo.
 - Agent files never enter a repo: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `.claude/`, `.codex/`, `.agents/`,
   process docs, agent notes. They go in `~/projects/.agents/<repo>/`. The global git ignore from
-  `install.sh` blocks these names; never `git add -f` them. Exception: a repo the workspace `AGENTS.md` marks as
+  `install.sh` blocks these names; never `git add -f` them. Repo-local tool configuration and hooks may sit
+  untracked and git-ignored in a repo when its rules require them. Exception: a repo the workspace `AGENTS.md` marks as
   running from its own instruction files (for example cloud routines that clone it). Short-lived handoff
   notes and run logs go in the repo's git-ignored `.handoff/` instead (see Project defaults); process docs still go
   in `~/projects/.agents/<repo>/`.
