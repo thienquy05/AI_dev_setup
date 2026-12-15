@@ -67,7 +67,7 @@ After installing:
 2. **MCP servers** expose tools to the agent. Local servers run through `npx` over stdio; remote servers are HTTPS URLs authorized with OAuth. `claude mcp add` / `codex mcp add` store how to reach them.
 3. **Catalogue**: `install.sh` holds one table (`category|type|name|value`). Types: `market`, `plugin`, `mcp`, `remote`. Category flags filter this table.
 4. **Settings merge**: `scripts/merge-json.mjs` merges `claude/settings.base.json` into `~/.claude/settings.json`. Objects merge recursively, arrays are unioned, existing values are never overwritten, and a `.bak` copy is written first.
-5. **Shared instructions**: `shared/AGENTS.md` is copied to `~/.codex/AGENTS.md`; `~/.claude/CLAUDE.md` receives the line `@~/.codex/AGENTS.md`; `templates/` is copied to `~/.codex/templates/`.
+5. **Shared instructions**: `shared/AGENTS.md` is copied to `~/.codex/AGENTS.md`; `~/.claude/CLAUDE.md` receives the line `@~/.codex/AGENTS.md`; `templates/` is copied to `~/.codex/templates/`; `workspace/gitignore.global` is appended to the global git ignore, and `workspace/AGENTS.md` seeds `~/projects/AGENTS.md` (plus a `CLAUDE.md` importing it) when missing. Set `WORKSPACE` for another parent folder.
 6. **Idempotency**: each step checks `list` output first and skips existing entries. Failed steps are listed at the end and the exit code is non-zero.
 7. **Claude vs Codex remote connectors**: Claude Code receives claude.ai connectors from the signed-in account, so the script only adds remote connectors to Codex.
 
@@ -87,10 +87,12 @@ AI_dev_setup/
 │   └── merge-json.mjs              deep-merges the base settings into the target without overwriting existing values
 ├── shared/
 │   └── AGENTS.md                   global instructions for Claude Code and Codex, deployed to ~/.codex/AGENTS.md
+├── workspace/
+│   ├── AGENTS.md                   routing skeleton for ~/projects/AGENTS.md (one row per repo, filled in locally)
+│   └── gitignore.global            agent-file names added to the global git ignore, so no repo ever commits them
 └── templates/                      project-neutral starting points for a new repository (deployed to ~/.codex/templates/)
     ├── README.md                   how to adopt the templates, plus the new-project kickoff prompt
     ├── AGENTS.template.md          the one instruction file for a project; fill in the [PLACEHOLDERS]
-    ├── CLAUDE.template.md          one line that makes Claude Code load AGENTS.md
     ├── gitignore.base              lines every repo needs for agent state, secrets and caches
     ├── process/                    the working process: harness process, PRD templates, testing, review, security gate, cleanup
     ├── scripts/                    check.sh (parallel checks), run-bg.sh (tracked background processes), janitor.sh (leftovers); tests/ holds selfcheck.sh and janitor_test.sh
@@ -336,7 +338,8 @@ Not copied: `permissions.allow` (project-specific paths) and `statusLine` (hard-
 - Codex reads `~/.codex/AGENTS.md` (copied by the installer).
 - Claude Code reads `~/.claude/CLAUDE.md`, which imports it with `@~/.codex/AGENTS.md`.
 - Edit `shared/AGENTS.md`, then run `./install.sh --config-only` to redeploy.
-- Per-project override: add `AGENTS.md` to the repository (Codex) and a `CLAUDE.md` containing `@AGENTS.md` (Claude Code).
+- Per-project rules live outside the repos: `~/projects/.agents/<repo>/AGENTS.md`, listed in `~/projects/AGENTS.md`. Launch Claude Code or Codex from `~/projects`; Claude Code loads `~/projects/CLAUDE.md` (`@AGENTS.md`), Codex reads `~/projects/AGENTS.md`.
+- Agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.codex/`, handoffs, …) are in the global git ignore, so they stay on the machine. A file a repo already tracks stays tracked until you `git rm --cached` it.
 
 ### Project templates
 

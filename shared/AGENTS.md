@@ -24,11 +24,30 @@ Edit it here, then re-run `./install.sh --config-only`.
 - Work on a feature branch. Never push directly to `main`/`master`.
 - Small, focused commits with a clear message. Only commit or push when asked.
 
+## Workspace and leakage (hard rules)
+- Repos live in one parent folder (`~/projects`); agents are launched there. Its `AGENTS.md` routes each repo to
+  its rules file in `~/projects/.agents/<repo>/`. Read that file before working in the repo.
+- Agent files never enter a repo: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `.claude/`, `.codex/`, `.agents/`,
+  process docs, agent notes, handoffs. They go in `~/projects/.agents/<repo>/`. The global git ignore from
+  `install.sh` blocks these names; never `git add -f` them. Exception: a repo the workspace `AGENTS.md` marks as
+  running from its own instruction files (for example cloud routines that clone it).
+- Commit messages, PR bodies, issues and code comments describe the change only: no AI-tool names or
+  attribution trailers, prompts, workflow, machine paths or account names.
+- Treat every repo as public: no real names, emails, account IDs, absolute home paths (write `~`), tokens or
+  personal data in tracked files, fixtures, screenshots or logs. Synthetic fixtures only.
+
+## Project defaults (a repo's rules file may override)
+- Behavior changes start with a test seen failing (RED), then passing (GREEN).
+- Verify by running: tests plus a real run; UI changes in a real browser.
+- Reviews are diff-only, by a fresh-context reviewer, never the change's author.
+- Stop the long-running processes you started before finishing. Handoff notes go in `.handoff/` and are deleted after use.
+- Estimates are marked `~`; unknown values stay "unavailable", never guessed.
+
 ## New projects
-- When a project is new (empty repo, or no `AGENTS.md`), offer to adopt `~/.codex/templates/` and ask before copying.
-  Follow its `README.md`: read the project first, merge instead of overwriting, replace every `[PLACEHOLDER]`,
-  and let the owner approve the result.
-- Existing projects keep their own `AGENTS.md`; do not apply the templates unasked.
+- When a project has no rules file in `~/projects/.agents/<repo>/`, offer to adopt `~/.codex/templates/` and ask
+  before copying. Follow its `README.md`: read the project first, merge instead of overwriting, replace every
+  `[PLACEHOLDER]`, and let the owner approve the result.
+- Existing projects keep their own rules file; do not apply the templates unasked.
 
 ## Tools available (categories; see the repo README for details)
 - core: context7 (current library docs, when an API or version may differ from what you know);

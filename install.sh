@@ -97,7 +97,7 @@ Categories (default: core + every category). Passing any category flag installs 
 Parts (default: all)
   --plugins-only        plugins/marketplaces only
   --mcp-only            MCP servers only
-  --config-only         settings.json merge + AGENTS.md only
+  --config-only         settings.json merge + AGENTS.md, templates and workspace only
 
 Extras
   --no-ecc              skip Everything Claude Code (ecc@ecc is installed by default as part of core)
@@ -107,6 +107,7 @@ Extras
   -h, --help
 
 Env: GITHUB_PERSONAL_ACCESS_TOKEN enables the github MCP server (dev category).
+     WORKSPACE sets the parent folder for all repos (default ~/projects).
 Account-synced plugins/connectors have no installer entries: see README.md.
 USAGE
 }
@@ -161,6 +162,21 @@ install_agents_md() {
   [ -f "$dst" ] && ! cmp -s "$dst" "$ROOT/shared/AGENTS.md" && cp "$dst" "$dst.bak"
   cp "$ROOT/shared/AGENTS.md" "$dst" && echo "wrote $dst"
   install_templates
+  install_workspace
+}
+
+# Workspace: one parent folder for every repo, and a global git ignore that keeps agent files out of all repos.
+WORKSPACE="${WORKSPACE:-$HOME/projects}"
+install_workspace() {
+  local ig marker="# AI_dev_setup: agent files stay local"
+  ig="$(git config --global core.excludesFile 2>/dev/null || true)"; ig="${ig/#\~/$HOME}"
+  [ -n "$ig" ] || ig="${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore"
+  [ "$DRY" = 1 ] && { echo "+ append workspace/gitignore.global -> $ig; seed $WORKSPACE/AGENTS.md, CLAUDE.md"; return; }
+  mkdir -p "$(dirname "$ig")" "$WORKSPACE/.agents"
+  if grep -qF "$marker" "$ig" 2>/dev/null; then echo "global git ignore already has agent files"
+  else { printf '\n%s, never committed (git add -f to override)\n' "$marker"; cat "$ROOT/workspace/gitignore.global"; } >> "$ig" && echo "updated $ig"; fi
+  [ -f "$WORKSPACE/AGENTS.md" ] || { cp "$ROOT/workspace/AGENTS.md" "$WORKSPACE/AGENTS.md" && echo "wrote $WORKSPACE/AGENTS.md"; }
+  [ -f "$WORKSPACE/CLAUDE.md" ] || { echo '@AGENTS.md' > "$WORKSPACE/CLAUDE.md" && echo "wrote $WORKSPACE/CLAUDE.md"; }
 }
 
 # Project templates live at a stable path so any project can adopt them (see shared/AGENTS.md).

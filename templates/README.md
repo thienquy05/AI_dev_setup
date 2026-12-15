@@ -6,8 +6,7 @@ Reusable starting points for any project worked on with AI coding agents (Claude
 
 | Path | Use |
 |---|---|
-| `AGENTS.template.md` | The single instruction file for all agents. Copy to `<repo>/AGENTS.md` and fill it in |
-| `CLAUDE.template.md` | One line that makes Claude Code load `AGENTS.md`. Copy to `<repo>/CLAUDE.md` |
+| `AGENTS.template.md` | The single instruction file for all agents. Copy to `~/projects/.agents/<repo>/AGENTS.md` (never into the repo) and add a row for it to `~/projects/AGENTS.md` |
 | `process/HARNESS_PROCESS.md` | The end-to-end process: interview → PRD → plan → implement → review → finalize |
 | `process/PRD_TEMPLATE.md` | PRD outline for research / data / ML work |
 | `process/PRD_TEMPLATE_APP.md` | PRD outline for applications (web, desktop, mobile, services) |
@@ -41,7 +40,7 @@ or `~/.codex/templates/` if it is installed).
 1. Adopt: read [TEMPLATES_PATH]/README.md and follow "Adopting in a project". Read this repository
    first, ask me before copying anything, merge instead of overwriting. In AGENTS.md §11 set
    these tools ON: [TOOLS_ON]; and OFF: [TOOLS_OFF].
-2. Interview: ask me the questions in docs/process/HARNESS_PROCESS.md §6, one block at a time.
+2. Interview: ask me the questions in .agents/[PROJECT_NAME]/process/HARNESS_PROCESS.md §6, one block at a time.
    Anything I cannot answer goes into the PRD's open-questions table with a proposed default.
 3. PRD: draft docs/PRD.md from [PRD_TEMPLATE_APP.md | PRD_TEMPLATE.md]. [ECC ON: run /prp-prd and
    move its output from .claude/PRPs/prds/ to docs/PRD.md.] Then stop so I can review it.
@@ -54,10 +53,10 @@ Do not write feature code. Do not install, commit, push or open a pull request u
 ## Adopting in a project (the agent does this, the owner approves)
 
 1. Read the project first: language, test runner, CI, deploy target, what already exists. Do not overwrite existing files; merge.
-2. Copy `AGENTS.template.md` → `AGENTS.md` and `CLAUDE.template.md` → `CLAUDE.md`. Replace every `[PLACEHOLDER]`; delete sections that do not apply; set each tool block ON or OFF.
-3. Copy `process/` → `docs/process/` (or the project's docs folder). Keep section numbers stable; plans refer to them.
+2. Copy `AGENTS.template.md` → `~/projects/.agents/<repo>/AGENTS.md` and add the repo to the table in `~/projects/AGENTS.md`. Nothing agent-related goes into the repo itself (the global git ignore blocks it). Replace every `[PLACEHOLDER]`; delete sections that do not apply; set each tool block ON or OFF.
+3. Copy `process/` → `~/projects/.agents/<repo>/process/`, never into the repo. Keep section numbers stable; plans refer to them.
 4. Copy `scripts/check.sh`, `scripts/run-bg.sh`, `scripts/janitor.sh`. Write `scripts/check.cmds` for the project's real commands.
-5. Merge `claude/settings.template.json` into `.claude/settings.json` and add `claude/agents/reviewer.md` to `.claude/agents/`. Adjust the sandbox entries to what the project actually needs. Only a project that must reach Docker from the sandbox (for example harness-os) adds `"allowUnixSockets": ["[HOME]/.docker/run/docker.sock"]` under `sandbox.network`; the Docker socket is close to root access on the machine.
+5. Merge `claude/settings.template.json` into `.claude/settings.json` and add `claude/agents/reviewer.md` to `.claude/agents/`. Both stay local: the global git ignore keeps `.claude/` out of git. Adjust the sandbox entries to what the project actually needs. Only a project that must reach Docker from the sandbox (for example harness-os) adds `"allowUnixSockets": ["[HOME]/.docker/run/docker.sock"]` under `sandbox.network`; the Docker socket is close to root access on the machine.
 6. Adapt `ci/*.yml` to the project's stack and copy into `.github/workflows/`. Pin every action to a full commit SHA before use.
 7. Append `gitignore.base` to `.gitignore` (skip lines already present).
 8. Record what was adopted and what was changed in the project's progress file.
