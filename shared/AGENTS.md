@@ -7,9 +7,9 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 ## How to weigh these rules
 - Hard rules: secrets, confirmations, git, and the project's own privacy, install and security rules. Follow them exactly.
 - Everything else is a default. If you are confident another approach is better and at least as safe, use it and say why in one line.
-- Repo rules (the workspace `AGENTS.md`: its shared project rules, then the repo's section or the file that section
-  names) may tighten global rules and override Project defaults, never loosen a hard rule. An explicit, dated owner authorization may grant
-  a scoped exception to another rule; it covers only the named actions, data and destinations. Do not infer more.
+- Repo rules (the workspace `AGENTS.md`: its shared project rules, then the repo's section or the file its row
+  names) may tighten global rules and override Project defaults, never loosen a hard rule. An explicit, dated
+  owner authorization may grant a scoped exception to another rule; it covers only the named actions, data and destinations. Do not infer more.
 
 ## Working agreement
 - Prefer the smallest change that solves the problem. Do not refactor unrelated code.
@@ -23,7 +23,8 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
   research (context7, web), take the best-supported option and say which one you took and why. Ask only when research leaves real doubt or the step needs one
   of the confirmations above.
 - When the owner decides something, record it, dated, where the repo's rules say decisions live (else in
-  the repo's section of the workspace `AGENTS.md`). A newer decision replaces the older one it conflicts with; do not keep both.
+  the repo's section of the workspace `AGENTS.md`). A newer decision replaces the older one it conflicts with;
+  do not keep both.
 - Run checks, spikes and live tests yourself; hand one to the owner only when permissions block you
   or a repo rule reserves the run for the owner.
 - When asking the owner to approve something, quote its ids exactly from the latest tool output.

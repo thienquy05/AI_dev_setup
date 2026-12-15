@@ -1,6 +1,6 @@
 # Harness engineering process
 
-A repeatable way to take any project from idea to reviewed, documented code with AI coding agents. Copy this file into `~/projects/.agents/<repo>/process/`, never into the repo; everything specific to one project goes in that project's `docs/PRD.md` and its section of the workspace `AGENTS.md`. The agent adapting it may change wording to fit the project; it records what it changed in the progress file.
+A repeatable way to take any project from idea to reviewed, documented code with AI coding agents. Copy this file into a project's `docs/process/` folder; everything specific to one project goes in that project's `docs/PRD.md` and its section of the workspace `AGENTS.md`. The agent adapting it may change wording to fit the project; it records what it changed in the progress file.
 
 Companion files: [PRD_TEMPLATE.md](PRD_TEMPLATE.md) (research/ML), [PRD_TEMPLATE_APP.md](PRD_TEMPLATE_APP.md) (applications), [TESTING.md](TESTING.md), [REVIEW.md](REVIEW.md), [SECURITY_GATE.md](SECURITY_GATE.md), [CLEANUP.md](CLEANUP.md).
 
@@ -104,7 +104,7 @@ Ask only what the repository, existing docs and the owner's request do not alrea
 12. What must be tested before code is written?
 
 **Process**
-13. Is harness-os governance on for this project (see §4)? Which tools are ON or OFF (`AGENTS.md` §11)?
+13. Is harness-os governance on for this project (see §4)? Which tools are ON or OFF (the repo's section of the workspace `AGENTS.md`, template §11)?
 14. May the agent commit and push, or only when told?
 15. Which external review tools are allowed, and on what material?
 16. Deadline, reviewers, and the gates where the owner wants to stop and look?
@@ -125,7 +125,7 @@ It is the source of truth; this prompt sets the process, not the spec.
 4. If harness-os governance is on, follow its pipeline and do not skip stages.
 5. After each non-trivial unit, have a fresh-context reviewer review the diff
    (docs/process/REVIEW.md).
-   Rules in AGENTS.md §3, §4 and the security gate are hard rules. Process and method are
+   Rules in the repo's AGENTS.md section §3, §4 and the security gate are hard rules. Process and method are
    defaults: if you are confident another approach is better and at least as safe, use it
    and tell me why in one line.
 6. End each phase with docs/process/SECURITY_GATE.md.

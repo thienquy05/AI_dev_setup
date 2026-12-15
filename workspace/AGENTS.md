@@ -10,6 +10,7 @@ The one rules file for every repo in this folder. Claude Code loads it through `
 | Repo | Rules | Notes |
 |---|---|---|
 | [REPO] | § [REPO] | [public/private; team repo; anything that must stay tracked and why] |
+| [REPO_WITH_OWN_FILE] | `[REPO]/CLAUDE.md` | [why its rules must stay in its own file, e.g. cloud routines clone it]; that file wins over the shared rules |
 
 ## Adding a repo
 Clone it into this folder and read its existing instructions first. If it needs rules, offer to adopt `~/.codex/templates/` and get the owner's approval before copying; then add a `## <repo>` section below holding only what differs from the shared rules, and add its row above.

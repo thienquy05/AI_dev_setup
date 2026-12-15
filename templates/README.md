@@ -38,8 +38,8 @@ Templates are at [TEMPLATES_PATH] (the `templates/` folder of the AI_dev_setup r
 or `~/.codex/templates/` if it is installed).
 
 1. Adopt: read [TEMPLATES_PATH]/README.md and follow "Adopting in a project". Read this repository
-   first, ask me before copying anything, merge instead of overwriting. In the repo's section of the workspace AGENTS.md (template §11) set
-   these tools ON: [TOOLS_ON]; and OFF: [TOOLS_OFF].
+   first, ask me before copying anything, merge instead of overwriting. In the repo's section of the
+   workspace AGENTS.md (template §11) set these tools ON: [TOOLS_ON]; and OFF: [TOOLS_OFF].
 2. Interview: ask me the questions in .agents/[PROJECT_NAME]/process/HARNESS_PROCESS.md §6, one block at a time.
    Anything I cannot answer goes into the PRD's open-questions table with a proposed default.
 3. PRD: draft docs/PRD.md from [PRD_TEMPLATE_APP.md | PRD_TEMPLATE.md]. [ECC ON: run /prp-prd and
