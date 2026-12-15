@@ -1,6 +1,6 @@
 # Harness engineering process
 
-A repeatable way to take any project from idea to reviewed, documented code with AI coding agents. Copy this file into a project's `docs/process/` folder; everything specific to one project goes in that project's `docs/PRD.md` and `AGENTS.md`. The agent adapting it may change wording to fit the project; it records what it changed in the progress file.
+A repeatable way to take any project from idea to reviewed, documented code with AI coding agents. Copy this file into `~/projects/.agents/<repo>/process/`, never into the repo; everything specific to one project goes in that project's `docs/PRD.md` and its section of the workspace `AGENTS.md`. The agent adapting it may change wording to fit the project; it records what it changed in the progress file.
 
 Companion files: [PRD_TEMPLATE.md](PRD_TEMPLATE.md) (research/ML), [PRD_TEMPLATE_APP.md](PRD_TEMPLATE_APP.md) (applications), [TESTING.md](TESTING.md), [REVIEW.md](REVIEW.md), [SECURITY_GATE.md](SECURITY_GATE.md), [CLEANUP.md](CLEANUP.md).
 

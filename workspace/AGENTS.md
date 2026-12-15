@@ -1,6 +1,6 @@
 # Workspace rules (master)
 
-The one rules file for every repo in this folder. Claude Code loads it through `CLAUDE.md` (`@AGENTS.md`); Codex reads it directly. The global rules (`~/.codex/AGENTS.md`, from AI_dev_setup) apply too. Order: global rules, then **Shared project rules** (every repo), then the repo's own section, which may tighten or override the shared rules. For Claude gated work in a repo whose hooks load only at launch, start a new Claude session inside that repo before gated edits or commands: changing directory in a running session does not load them.
+The one rules file for every repo in this folder. Claude Code loads it through `CLAUDE.md` (`@AGENTS.md`); Codex reads it directly. The global rules (`~/.codex/AGENTS.md`, from AI_dev_setup) apply too. Order: global rules, then **Shared project rules** (every repo), then the repo's own section, which may tighten or override the shared rules but never loosens a global hard rule. For Claude gated work in a repo whose hooks load only at launch, start a new Claude session inside that repo before gated edits or commands: changing directory in a running session does not load them.
 
 ## Before working in a repo
 1. Read **Shared project rules** and the repo's section (table below). No section: global and shared rules only.

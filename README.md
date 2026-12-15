@@ -88,7 +88,7 @@ AI_dev_setup/
 ├── shared/
 │   └── AGENTS.md                   global instructions for Claude Code and Codex, deployed to ~/.codex/AGENTS.md
 ├── workspace/
-│   ├── AGENTS.md                   routing skeleton for ~/projects/AGENTS.md (one row per repo, filled in locally)
+│   ├── AGENTS.md                   master rules skeleton for ~/projects/AGENTS.md (routing table, shared project rules, one section per repo; filled in locally)
 │   └── gitignore.global            agent-file names added to the global git ignore, so no repo ever commits them
 └── templates/                      project-neutral starting points for a new repository (deployed to ~/.codex/templates/)
     ├── README.md                   how to adopt the templates, plus the new-project kickoff prompt
@@ -343,7 +343,7 @@ Not copied: `permissions.allow` (project-specific paths) and `statusLine` (hard-
 
 ### Project templates
 
-[`templates/`](templates/) holds general, project-neutral starting points for a new repository: `AGENTS.template.md`, a process set (PRD, plan, testing, review, security gate, cleanup), helper scripts (`check.sh`, `run-bg.sh`, `janitor.sh`), a sandboxed `settings.template.json`, one read-only `reviewer` subagent, CI starting points and a base `.gitignore`. `install.sh` (also with `--config-only`) copies them to `~/.codex/templates/`, and the shared `AGENTS.md` tells every agent to offer them when a project is new (empty repo or no `AGENTS.md`). The agent copies and adapts what it needs, following [`templates/README.md`](templates/README.md), and you approve the result; existing projects are left alone. Edit `templates/` here, then re-run `./install.sh --config-only` to redeploy. Check the scripts with `bash templates/scripts/tests/selfcheck.sh`.
+[`templates/`](templates/) holds general, project-neutral starting points for a new repository: `AGENTS.template.md`, a process set (PRD, plan, testing, review, security gate, cleanup), helper scripts (`check.sh`, `run-bg.sh`, `janitor.sh`), a sandboxed `settings.template.json`, one read-only `reviewer` subagent, CI starting points and a base `.gitignore`. `install.sh` (also with `--config-only`) copies them to `~/.codex/templates/`, and the shared `AGENTS.md` tells every agent to offer them when a project is new (empty repo or no section in the workspace `AGENTS.md`). The agent copies and adapts what it needs, following [`templates/README.md`](templates/README.md), and you approve the result; existing projects are left alone. Edit `templates/` here, then re-run `./install.sh --config-only` to redeploy. Check the scripts with `bash templates/scripts/tests/selfcheck.sh`.
 
 ## 9. Account-synced items
 
