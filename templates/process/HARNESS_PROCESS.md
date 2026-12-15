@@ -125,7 +125,8 @@ It is the source of truth; this prompt sets the process, not the spec.
 4. If harness-os governance is on, follow its pipeline and do not skip stages.
 5. After each non-trivial unit, have a fresh-context reviewer review the diff
    (docs/process/REVIEW.md).
-   Rules in the repo's AGENTS.md section §3, §4 and the security gate are hard rules. Process and method are
+   Rules in the repo's section of the workspace AGENTS.md (template §3, §4) and the security
+   gate are hard rules. Process and method are
    defaults: if you are confident another approach is better and at least as safe, use it
    and tell me why in one line.
 6. End each phase with docs/process/SECURITY_GATE.md.
