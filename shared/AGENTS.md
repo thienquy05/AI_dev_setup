@@ -1,12 +1,13 @@
 # Global agent instructions (shared by Claude Code and Codex)
 
-This file is the single source of truth. `install.sh` copies it to
-`~/.codex/AGENTS.md` (Codex) and points `~/.claude/CLAUDE.md` at it (Claude Code).
-Edit it here, then re-run `./install.sh --config-only`.
+Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGENTS.md` (Codex) and points
+`~/.claude/CLAUDE.md` at it (Claude Code). Edit the source, then run `./install.sh --config-only`
+(`--codex --config-only` when only this file changed).
 
 ## How to weigh these rules
 - Hard rules: secrets, confirmations, git, and the project's own privacy, install and security rules. Follow them exactly.
 - Everything else is a default. If you are confident another approach is better and at least as safe, use it and say why in one line.
+- A repo's rules file may tighten any rule here; it may loosen only the Project defaults.
 
 ## Working agreement
 - If a requirement is unclear and the answer changes what gets built, ask (the code and docs come first).
@@ -15,6 +16,12 @@ Edit it here, then re-run `./install.sh --config-only`.
 - Confirm before anything hard to reverse or outward-facing: force-push, deleting data,
   publishing, sending messages, spending money.
 - Never commit secrets. Use `.env` files (git-ignored) and commit `.env.example` instead.
+- Once the owner approves a plan, carry it out end to end without checking in at each step; a plan that names
+  commits or a PR counts as asking for them. Stop only when stuck: a blocker, a check you cannot fix, or a
+  decision the plan does not cover. Research it first (code, docs, context7, web), then ask with the options
+  and your recommendation. Hard rules and the confirmations above still apply.
+- Run checks, spikes and live tests yourself; hand one to the owner only when permissions block you.
+- When asking the owner to approve something, quote its ids exactly from the latest tool output.
 
 ## Verification
 - Before saying a task is done, run the checks the change can affect (tests, linter, type checker). A docs-only change needs none.
@@ -23,21 +30,23 @@ Edit it here, then re-run `./install.sh --config-only`.
 ## Git
 - Work on a feature branch. Never push directly to `main`/`master`.
 - Small, focused commits with a clear message. Only commit or push when asked.
+- Commands never wait on stdin or a prompt (`git commit -m` or `-F <file>`); give long runs an explicit timeout.
 
 ## Workspace and leakage (hard rules)
 - Repos live in one parent folder (`~/projects`); agents are launched there. Its `AGENTS.md` routes each repo to
   its rules file in `~/projects/.agents/<repo>/`. Read that file before working in the repo.
 - Agent files never enter a repo: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `.claude/`, `.codex/`, `.agents/`,
-  process docs, agent notes, handoffs. They go in `~/projects/.agents/<repo>/`. The global git ignore from
+  process docs, agent notes. They go in `~/projects/.agents/<repo>/`. The global git ignore from
   `install.sh` blocks these names; never `git add -f` them. Exception: a repo the workspace `AGENTS.md` marks as
-  running from its own instruction files (for example cloud routines that clone it).
+  running from its own instruction files (for example cloud routines that clone it). Short-lived handoffs
+  and process logs are the exception: the repo's git-ignored `.handoff/` (see Project defaults).
 - Commit messages, PR bodies, issues and code comments describe the change only: no AI-tool names or
   attribution trailers, prompts, workflow, machine paths or account names.
 - Treat every repo as public: no real names, emails, account IDs, absolute home paths (write `~`), tokens or
   personal data in tracked files, fixtures, screenshots or logs. Synthetic fixtures only.
 
 ## Project defaults (a repo's rules file may override)
-- Behavior changes start with a test seen failing (RED), then passing (GREEN).
+- Behavior changes start with a test seen failing for the expected reason (RED), then passing (GREEN).
 - Verify by running: tests plus a real run; UI changes in a real browser.
 - Reviews are diff-only, by a fresh-context reviewer, never the change's author.
 - Stop the long-running processes you started before finishing. Handoff notes go in `.handoff/` and are deleted after use.

@@ -5,7 +5,7 @@ Every repo lives in this folder. Launch Claude Code or Codex here, then work in 
 ## Before working in a repo
 1. Read its rules file below (paths are relative to this folder). No row: global rules only.
 2. Run commands inside the repo (`cd <repo>` or `git -C <repo>`). One repo per task unless the task names several.
-3. Agent notes, memory, handoffs and process docs go in `.agents/<repo>/`, never in the repo.
+3. Agent notes, memory and process docs go in `.agents/<repo>/`, never in the repo. Short-lived handoffs go in the repo's git-ignored `.handoff/`.
 
 | Repo | Rules | Notes |
 |---|---|---|
