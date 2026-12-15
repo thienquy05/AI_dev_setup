@@ -1,6 +1,6 @@
 # [PROJECT_NAME] agent instructions
 
-Lives at `~/projects/.agents/[PROJECT_NAME]/AGENTS.md`, never in the repo; the workspace `AGENTS.md` routes agents here before they work in the repo. These are the stable rules. Details live in:
+Becomes the `## [PROJECT_NAME]` section of the master workspace `AGENTS.md` (headings one level down), never a file in the repo. Keep only what differs from the master's shared project rules. These are the stable rules. Details live in:
 
 - `[docs/PRD.md]`: source of truth for what and why. Read the relevant section before changing anything.
 - `[docs/plans/<feature>_plan.md]` and `[docs/plans/<feature>_progress.md]`: plan and live status.

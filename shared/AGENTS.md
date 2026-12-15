@@ -44,7 +44,8 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 
 ## Workspace and leakage (hard rules)
 - Repos live in one parent folder (`~/projects`); agents are launched there, unless a repo's rules file names its
-  own launch folder (for example for its hooks). The workspace `AGENTS.md` routes each repo to its rules file in `~/projects/.agents/<repo>/`. Read that file before working in the repo.
+  own launch folder (for example for its hooks). The workspace `AGENTS.md` is the one master rules file: shared project
+  rules for every repo plus one section per repo. Read the shared rules and the repo's section before working in it.
 - Agent files never enter a repo: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `.claude/`, `.codex/`, `.agents/`,
   process docs, agent notes. They go in `~/projects/.agents/<repo>/`. The global git ignore from
   `install.sh` blocks these names; never `git add -f` them. Repo-local tool configuration and hooks may sit
@@ -65,10 +66,10 @@ Source: `AI_dev_setup/shared/AGENTS.md`. `install.sh` copies it to `~/.codex/AGE
 - Estimates are marked `~`; unknown values stay "unavailable", never guessed.
 
 ## New projects
-- When a project has no rules file in `~/projects/.agents/<repo>/`, offer to adopt `~/.codex/templates/` and ask
+- When a project has no section in the workspace `AGENTS.md`, offer to adopt `~/.codex/templates/` and ask
   before copying. Follow its `README.md`: read the project first, merge instead of overwriting, replace every
   `[PLACEHOLDER]`, and let the owner approve the result.
-- Existing projects keep their own rules file; do not apply the templates unasked.
+- Existing projects keep their own section; do not apply the templates unasked.
 
 ## Tools available (categories; see the repo README for details)
 - core: context7 (current library docs, when an API or version may differ from what you know);

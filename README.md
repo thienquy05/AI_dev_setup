@@ -338,7 +338,7 @@ Not copied: `permissions.allow` (project-specific paths) and `statusLine` (hard-
 - Codex reads `~/.codex/AGENTS.md` (copied by the installer).
 - Claude Code reads `~/.claude/CLAUDE.md`, which imports it with `@~/.codex/AGENTS.md`.
 - Edit `shared/AGENTS.md`, then run `./install.sh --config-only` to redeploy.
-- Per-project rules live outside the repos: `~/projects/.agents/<repo>/AGENTS.md`, listed in `~/projects/AGENTS.md`. Launch Claude Code or Codex from `~/projects`; Claude Code loads `~/projects/CLAUDE.md` (`@AGENTS.md`), Codex reads `~/projects/AGENTS.md`.
+- Project rules live outside the repos, in one master file: `~/projects/AGENTS.md` holds shared rules for every repo plus one section per repo (process docs and memory stay in `~/projects/.agents/<repo>/`). Launch Claude Code or Codex from `~/projects`; Claude Code loads `~/projects/CLAUDE.md` (`@AGENTS.md`), Codex reads `~/projects/AGENTS.md`.
 - Agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.codex/`, handoffs, …) are in the global git ignore, so they stay on the machine. A file a repo already tracks stays tracked until you `git rm --cached` it.
 
 ### Project templates
