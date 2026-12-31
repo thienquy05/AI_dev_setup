@@ -39,7 +39,7 @@ or `~/.codex/templates/` if it is installed).
 
 1. Adopt: read [TEMPLATES_PATH]/README.md and follow "Adopting in a project". Read this repository
    first, ask me before copying anything, merge instead of overwriting. In the repo's section of the
-   workspace AGENTS.md (template §11) set these tools ON: [TOOLS_ON]; and OFF: [TOOLS_OFF].
+   workspace AGENTS.md (its tools table) set these tools ON: [TOOLS_ON]; and OFF: [TOOLS_OFF].
 2. Interview: ask me the questions in .agents/[PROJECT_NAME]/process/HARNESS_PROCESS.md §6, one block at a time.
    Anything I cannot answer goes into the PRD's open-questions table with a proposed default.
 3. PRD: draft docs/PRD.md from [PRD_TEMPLATE_APP.md | PRD_TEMPLATE.md]. [ECC ON: run /prp-prd and
@@ -47,7 +47,7 @@ or `~/.codex/templates/` if it is installed).
 
 Known constraints: [STACK_OR_PLATFORM]; [DATA_RESTRICTIONS]; [DEADLINE_OR_NONE].
 Don't miss: [EASY_TO_FORGET_REQUIREMENTS].
-Do not write feature code. Do not install, commit, push or open a pull request unless I ask.
+Do not write feature code or install anything yet. Git follows the global rule.
 ```
 
 ## Adopting in a project (the agent does this, the owner approves)

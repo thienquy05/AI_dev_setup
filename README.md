@@ -92,7 +92,7 @@ AI_dev_setup/
 │   └── gitignore.global            agent-file names added to the global git ignore, so no repo ever commits them
 └── templates/                      project-neutral starting points for a new repository (deployed to ~/.codex/templates/)
     ├── README.md                   how to adopt the templates, plus the new-project kickoff prompt
-    ├── AGENTS.template.md          the one instruction file for a project; fill in the [PLACEHOLDERS]
+    ├── AGENTS.template.md          a repo's section for the workspace AGENTS.md; fill in the [PLACEHOLDERS]
     ├── gitignore.base              lines every repo needs for agent state, secrets and caches
     ├── process/                    the working process: harness process, PRD templates, testing, review, security gate, cleanup
     ├── scripts/                    check.sh (parallel checks), run-bg.sh (tracked background processes), janitor.sh (leftovers); tests/ holds selfcheck.sh and janitor_test.sh
@@ -333,17 +333,27 @@ Not copied: `permissions.allow` (project-specific paths) and `statusLine` (hard-
 
 ## 8. Shared AGENTS.md
 
-[`shared/AGENTS.md`](shared/AGENTS.md) is the single source of truth for agent instructions: ask instead of guessing, match local style, minimal diffs, verify before reporting done, no direct pushes to `main`, no secrets in git, and the category tool list.
+[`shared/AGENTS.md`](shared/AGENTS.md) holds the global hard rules (secrets, confirmations, git, leakage), the autonomy rule and tool routing. Each rule has one home:
+
+| Layer | File | Holds |
+|---|---|---|
+| Global | `shared/AGENTS.md` → `~/.codex/AGENTS.md` | hard rules, autonomy, which tool for which job |
+| Workspace, shared | `workspace/AGENTS.md` → "Shared project rules" in `~/projects/AGENTS.md` | how every project is run: tools always on, tests, reviews, cleanup, harness-os |
+| Workspace, per repo | a `## <repo>` section in `~/projects/AGENTS.md` (local only) | only what differs for that repo |
+
+Leave out what agents and installed plugins already do by default (minimal diffs, matching style, honest reporting, listing connected tools).
 
 - Codex reads `~/.codex/AGENTS.md` (copied by the installer).
 - Claude Code reads `~/.claude/CLAUDE.md`, which imports it with `@~/.codex/AGENTS.md`.
 - Edit `shared/AGENTS.md`, then run `./install.sh --config-only` to redeploy.
-- Project rules live outside the repos, in one master file: `~/projects/AGENTS.md` holds shared rules for every repo plus one section per repo (process docs and memory stay in `~/projects/.agents/<repo>/`). Launch Claude Code or Codex from `~/projects`; Claude Code loads `~/projects/CLAUDE.md` (`@AGENTS.md`), Codex reads `~/projects/AGENTS.md`.
+- The installer writes `~/projects/AGENTS.md` only when it is missing. After changing the shared block in `workspace/AGENTS.md`, copy that block into the existing file by hand on each machine. Process docs and memory stay in `~/projects/.agents/<repo>/`.
+- **Moving a machine that has per-repo files to this layout:** back up every repo's `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `.claude/`, `.codex/` and process docs *before* pulling. Where a repo stopped tracking them, `git pull` deletes the tracked copies.
+- Launch Claude Code or Codex from `~/projects`; Claude Code loads `~/projects/CLAUDE.md` (`@AGENTS.md`), Codex reads `~/projects/AGENTS.md`.
 - Agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.codex/`, handoffs, …) are in the global git ignore, so they stay on the machine. A file a repo already tracks stays tracked until you `git rm --cached` it.
 
 ### Project templates
 
-[`templates/`](templates/) holds general, project-neutral starting points for a new repository: `AGENTS.template.md`, a process set (PRD, plan, testing, review, security gate, cleanup), helper scripts (`check.sh`, `run-bg.sh`, `janitor.sh`), a sandboxed `settings.template.json`, one read-only `reviewer` subagent, CI starting points and a base `.gitignore`. `install.sh` (also with `--config-only`) copies them to `~/.codex/templates/`, and the shared `AGENTS.md` tells every agent to offer them when a project is new (empty repo or no section in the workspace `AGENTS.md`). The agent copies and adapts what it needs, following [`templates/README.md`](templates/README.md), and you approve the result; existing projects are left alone. Edit `templates/` here, then re-run `./install.sh --config-only` to redeploy. Check the scripts with `bash templates/scripts/tests/selfcheck.sh`.
+[`templates/`](templates/) holds general, project-neutral starting points for a new repository: `AGENTS.template.md`, a process set (PRD, plan, testing, review, security gate, cleanup), helper scripts (`check.sh`, `run-bg.sh`, `janitor.sh`), a sandboxed `settings.template.json`, one read-only `reviewer` subagent, CI starting points and a base `.gitignore`. `install.sh` (also with `--config-only`) copies them to `~/.codex/templates/`, and the workspace `AGENTS.md` ("Adding a repo") tells agents to offer them for a repo that needs rules. The agent copies and adapts what it needs, following [`templates/README.md`](templates/README.md), and you approve the result; existing projects are left alone. Edit `templates/` here, then re-run `./install.sh --config-only` to redeploy. Check the scripts with `bash templates/scripts/tests/selfcheck.sh`.
 
 ## 9. Account-synced items
 
@@ -372,6 +382,6 @@ Plugins and connectors marked **account** sync when Claude Code is signed in to 
 
 1. Capture the current state: `claude plugin marketplace list`, `claude plugin list`, `claude mcp list`, `codex mcp list`, `cat ~/.codex/config.toml`.
 2. Add new items as a row in the `CATALOGUE` block of `install.sh` (`category|type|name|value`).
-3. Add the item to its category table in section 4 (and to `shared/AGENTS.md` if agents should know about it).
+3. Add the item to its category table in section 4 (and to "Tool routing" in `shared/AGENTS.md` only if agents must choose between it and another tool).
 4. Merge tool lists from every machine in use (the catalogue is a union).
 5. Run `./install.sh --list` and `./install.sh --dry-run`, then commit.

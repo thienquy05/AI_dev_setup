@@ -3,7 +3,7 @@
 # Usage: scripts/check.sh [name ...]      (no names = all checks)
 # check.cmds: one "name|command" per line, run from the repo root; '#' starts a comment.
 # Full logs: .cache/check/<name>.log. Exit code: 0 if every selected check passed, 1 otherwise.
-# Meant to be started as a background task; read the summary when it finishes (docs/process/TESTING.md).
+# Meant to be started as a background task; read the summary when it finishes (TESTING.md).
 set -u
 
 root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
