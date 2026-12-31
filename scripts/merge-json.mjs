@@ -3,6 +3,7 @@
 // Deep-merges base into target. Existing scalar values in target WIN (never overwritten);
 // arrays are unioned. Writes a .bak copy first. Creates target if missing.
 import fs from "node:fs";
+import path from "node:path";
 
 const [base, target] = process.argv.slice(2);
 const read = (p) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8") || "{}") : {});
@@ -19,6 +20,6 @@ function merge(t, b) {
 
 const out = merge(read(target), read(base));
 if (fs.existsSync(target)) fs.copyFileSync(target, `${target}.bak`);
-fs.mkdirSync(new URL(".", `file://${target}`).pathname, { recursive: true });
+fs.mkdirSync(path.dirname(path.resolve(target)), { recursive: true });
 fs.writeFileSync(target, JSON.stringify(out, null, 2) + "\n");
 console.log(`merged ${base} -> ${target}`);

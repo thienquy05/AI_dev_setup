@@ -147,6 +147,9 @@ run() {
   "$@" || { echo "  ! failed: $*" >&2; FAILED+=("$*"); }
 }
 have() { command -v "$1" >/dev/null 2>&1; }
+# Native Windows (Git Bash): npx is a .cmd shim, so stdio MCP servers must be launched via cmd /c.
+# "//c" survives MSYS path conversion as "/c".
+case "${OSTYPE:-}" in msys*|cygwin*) WINPFX="cmd //c" ;; *) WINPFX="" ;; esac
 
 # entries <type>  -> "name|value" lines of selected categories
 entries() {
@@ -220,7 +223,7 @@ claude_setup() {
       [ -z "$name" ] && continue
       if grep -q "^$name:" <<<"$existing"; then echo "mcp $name already configured"; else
         # shellcheck disable=SC2086
-        run claude mcp add --scope user "$name" -- $value
+        run claude mcp add --scope user "$name" -- $WINPFX $value
       fi
     done < <(entries mcp)
     case " $SELECTED " in *" dev "*)
@@ -262,14 +265,14 @@ codex_setup() {
       [ -z "$name" ] && continue
       if grep -qE "^$name( |\$)" <<<"$existing"; then echo "mcp $name already configured"; else
         # shellcheck disable=SC2086
-        run codex mcp add "$name" -- $value
+        run codex mcp add "$name" -- $WINPFX $value
       fi
     done < <(entries mcp)
     while IFS='|' read -r name value; do
       [ -z "$name" ] && continue
       if grep -qE "^$name( |\$)" <<<"$existing"; then echo "mcp $name already configured"; else
         # shellcheck disable=SC2086
-        run codex mcp add "$name" -- $value
+        run codex mcp add "$name" -- $WINPFX $value
       fi
     done < <(entries cmcp)
     case " $SELECTED " in *" dev "*)
@@ -315,7 +318,7 @@ skillpacks_setup() {
     say "Skill pack: $sname ($srepo)"
     have npx || { echo "npx missing" >&2; FAILED+=("skill pack $sname (npx missing)"); continue; }
     # shellcheck disable=SC2086
-    run npx -y skills add "$srepo" -g $agents -s '*' -y
+    run npx -y skills add "$srepo" -g $agents -s '*' -y </dev/null   # npx reads stdin; would swallow the next loop entry
   done < <(entries agentskill)
 }
 
