@@ -1,6 +1,6 @@
 # Harness engineering process
 
-A repeatable way to take any project from idea to reviewed, documented code with AI coding agents. Copy this file into a project's `docs/process/` folder; everything specific to one project goes in that project's `docs/PRD.md` and its section of the workspace `AGENTS.md`. The agent adapting it may change wording to fit the project; it records what it changed in the progress file.
+A repeatable way to take any project from idea to reviewed, documented code with AI coding agents. Copy this file into the workspace folder `.agents/<repo>/process/`, never into the repo; everything specific to one project goes in that project's `docs/PRD.md` and its section of the workspace `AGENTS.md`. The agent adapting it may change wording to fit the project; it records what it changed in the progress file.
 
 Companion files: [PRD_TEMPLATE.md](PRD_TEMPLATE.md) (research/ML), [PRD_TEMPLATE_APP.md](PRD_TEMPLATE_APP.md) (applications), [TESTING.md](TESTING.md), [REVIEW.md](REVIEW.md), [SECURITY_GATE.md](SECURITY_GATE.md), [CLEANUP.md](CLEANUP.md).
 
@@ -21,21 +21,21 @@ Install tools from the owner's `AI_dev_setup` repository (https://github.com/thi
 
 ## 2. File and naming convention
 
-All documents live in `docs/`. A subfolder is used when several files share a purpose.
+Project documents live in the repo's `docs/`; process documents stay in the workspace. A subfolder is used when several files share a purpose.
 
 | File | Purpose |
 |---|---|
 | `docs/PRD.md` | Source of truth: what, why, data, evaluation, acceptance checklist |
 | `docs/plans/<feature>_plan.md` | Implementation plan derived from the PRD |
 | `docs/plans/<feature>_progress.md` | Live status and design decisions, updated after every step |
-| `docs/process/` | This process and its companion files |
+| `.agents/<repo>/process/` (workspace) | This process and its companion files |
 | `.handoff/` (git-ignored) | Temporary notes between agents; deleted when used |
 
 ## 3. The process
 
 Scale the process to the change. A new project or feature runs every step; a small fix runs test → fix → check → review; a docs or config edit runs check only. The security gate (step 8) is never skipped at a phase end.
 
-1. **Interview and PRD.** The agent asks the questions in §6, then drafts `docs/PRD.md` from the right template. Remove sections that do not apply. The agent never guesses: unclear points go to the PRD's open-questions table with a default. With ECC ON in Claude Code, `/prp-prd <idea>` runs the interview and drafts the PRD; ECC saves under `.claude/PRPs/prds/`, so move the result to `docs/PRD.md` and keep the template's sections. Keep a section titled `Implementation Phases` with a status per phase (pending / in progress / complete) so `/prp-plan` can pick the next pending phase. For an existing codebase with no specs, run the `spec-miner` agent first. Codex follows the steps by hand.
+1. **Interview and PRD.** The agent asks the questions in §6, then drafts `docs/PRD.md` from the right template. Remove sections that do not apply. Unclear points: research first; what research cannot settle goes to the PRD's open-questions table with a default. With ECC ON in Claude Code, `/prp-prd <idea>` runs the interview and drafts the PRD; ECC saves under `.claude/PRPs/prds/`, so move the result to `docs/PRD.md` and keep the template's sections. Keep a section titled `Implementation Phases` with a status per phase (pending / in progress / complete) so `/prp-plan` can pick the next pending phase. For an existing codebase with no specs, run the `spec-miner` agent first. Codex follows the steps by hand.
 2. **Privacy gate.** Before any text leaves the machine (git, another tool, a chat), check it for real names, IDs, dates, paths and data. Use placeholders.
 3. **Owner reviews the PRD.** Nothing is implemented until the owner has read and approved it.
 4. **Plan.** In a fresh session: read the PRD, explore the codebase, ask clarifying questions, then write `docs/plans/<feature>_plan.md`. Phases come from the PRD's phases section, tests from its testing section. With ECC ON, `/prp-plan docs/PRD.md` does this and captures the codebase patterns to follow; ECC saves under `.claude/PRPs/plans/`, so move the result to `docs/plans/<feature>_plan.md`. For a small change, `/plan <description>` is enough and waits for the owner's confirmation.
@@ -49,7 +49,7 @@ Scale the process to the change. A new project or feature runs every step; a sma
 7. **Review** (`REVIEW.md`). A fresh-context reviewer reviews the diff against the plan and PRD: correctness, performance, security, privacy. Fix valid findings test-first; re-review the fix.
 8. **Security gate** at the end of each phase (`SECURITY_GATE.md`).
 9. **Clean up** (`CLEANUP.md`). Stop what you started; run `scripts/janitor.sh`; delete used handoff files.
-10. **Finalize.** Update the plan and progress file with what was actually built and why. Commit only when the owner says so.
+10. **Finalize.** Update the plan and progress file with what was actually built and why. Commit, push and merge under the global Git rule.
 
 ### The harness pipeline inside step 6
 
@@ -104,8 +104,8 @@ Ask only what the repository, existing docs and the owner's request do not alrea
 12. What must be tested before code is written?
 
 **Process**
-13. Is harness-os governance on for this project (see §4)? Which tools are ON or OFF (the repo's section of the workspace `AGENTS.md`, template §11)?
-14. May the agent commit and push, or only when told?
+13. Is harness-os governance on for this project (see §4)? Which tools are ON or OFF (the tools table in the repo's section of the workspace `AGENTS.md`)?
+14. Any exception to the global Git rule (commits, pushes and own-PR merges are pre-approved in owner repos)?
 15. Which external review tools are allowed, and on what material?
 16. Deadline, reviewers, and the gates where the owner wants to stop and look?
 
@@ -124,13 +124,10 @@ It is the source of truth; this prompt sets the process, not the spec.
 3. Frontend: verify in a real browser by looking at what renders.
 4. If harness-os governance is on, follow its pipeline and do not skip stages.
 5. After each non-trivial unit, have a fresh-context reviewer review the diff
-   (docs/process/REVIEW.md).
-   Rules in the repo's section of the workspace AGENTS.md (template §3, §4) and the
-   security gate are hard rules. Process and method are defaults: if you are confident
-   another approach is better and at least as safe, use it and tell me why in one line.
-6. End each phase with docs/process/SECURITY_GATE.md.
+   (.agents/[repo]/process/REVIEW.md).
+6. End each phase with .agents/[repo]/process/SECURITY_GATE.md, then stop for my gate approval.
 7. Stop what you started and run scripts/janitor.sh before calling a task done.
-8. Do not commit, push or open a pull request unless I ask. Ask me when anything is unclear.
+8. The global rules and the workspace AGENTS.md apply (git, autonomy, when to ask).
 
 Don't miss these (project-specific): [easy-to-forget requirements]
 ```

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start a long-running process (dev server, watcher, database, browser) in its own process group
-# and register it in .handoff/procs so it can be stopped later (docs/process/CLEANUP.md).
+# and register it in .handoff/procs so it can be stopped later (CLEANUP.md).
 # Usage:
 #   scripts/run-bg.sh <name> <command...>   start and register; log in .handoff/logs/<name>.log
 #   scripts/run-bg.sh --stop <name>         stop the whole process group and unregister

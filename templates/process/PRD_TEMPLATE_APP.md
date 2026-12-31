@@ -21,7 +21,7 @@ Status, version, date, owner, reviewers, visibility (public / private), privacy 
 Entities and fields, ownership, retention and deletion, what is personal data, where it is stored, who can read and write what (access model), migrations.
 
 ## 6. Security and privacy
-Assets, actors, trust boundaries, threat list with controls and the test that proves each control, secrets handling, third parties that receive data. Links `docs/process/SECURITY_GATE.md`.
+Assets, actors, trust boundaries, threat list with controls and the test that proves each control, secrets handling, third parties that receive data. Links `SECURITY_GATE.md`.
 
 ## 7. Technical specification
 Architecture diagram, components, APIs (routes, inputs, outputs, errors), dependencies with reasons, configuration and environment variables (names only), code layout.
@@ -33,7 +33,7 @@ Screens and states (default, empty, loading, error, limit reached, offline), res
 Local setup, CI, preview, staging, production, deploy and rollback, monitoring and alerts, cost limits.
 
 ## 10. Testing and QA
-10.1 Verification loop (`docs/process/TESTING.md`). 10.2 Edge-case catalog (every row is a required test). 10.3 Acceptance checklist.
+10.1 Verification loop (`TESTING.md`). 10.2 Edge-case catalog (every row is a required test). 10.3 Acceptance checklist.
 
 ## 11. Implementation Phases, gates and exit criteria
 Table: phase, contents, status (pending / in progress / complete), exit criteria, review and security gate.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cases for run-bg.sh and janitor.sh (docs/process/CLEANUP.md). Runs in a temp git repo and touches
+# Cases for run-bg.sh and janitor.sh (CLEANUP.md). Runs in a temp git repo and touches
 # nothing else; it never uses --apply together with --system. Usage: scripts/tests/janitor_test.sh
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)

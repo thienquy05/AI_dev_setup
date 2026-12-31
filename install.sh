@@ -157,7 +157,7 @@ entries() {
 
 install_agents_md() {
   local dst="$HOME/.codex/AGENTS.md"
-  [ "$DRY" = 1 ] && { echo "+ copy shared/AGENTS.md -> $dst"; install_templates; return; }
+  [ "$DRY" = 1 ] && { echo "+ copy shared/AGENTS.md -> $dst"; install_templates; install_workspace; return; }
   mkdir -p "$HOME/.codex"
   [ -f "$dst" ] && ! cmp -s "$dst" "$ROOT/shared/AGENTS.md" && cp "$dst" "$dst.bak"
   cp "$ROOT/shared/AGENTS.md" "$dst" && echo "wrote $dst"
@@ -175,7 +175,8 @@ install_workspace() {
   mkdir -p "$(dirname "$ig")" "$WORKSPACE/.agents"
   if grep -qF "$marker" "$ig" 2>/dev/null; then echo "global git ignore already has agent files"
   else { printf '\n%s, never committed (git add -f to override)\n' "$marker"; cat "$ROOT/workspace/gitignore.global"; } >> "$ig" && echo "updated $ig"; fi
-  [ -f "$WORKSPACE/AGENTS.md" ] || { cp "$ROOT/workspace/AGENTS.md" "$WORKSPACE/AGENTS.md" && echo "wrote $WORKSPACE/AGENTS.md"; }
+  if [ -f "$WORKSPACE/AGENTS.md" ]; then echo "kept $WORKSPACE/AGENTS.md: update its 'Shared project rules' block from workspace/AGENTS.md by hand"
+  else cp "$ROOT/workspace/AGENTS.md" "$WORKSPACE/AGENTS.md" && echo "wrote $WORKSPACE/AGENTS.md"; fi
   [ -f "$WORKSPACE/CLAUDE.md" ] || { echo '@AGENTS.md' > "$WORKSPACE/CLAUDE.md" && echo "wrote $WORKSPACE/CLAUDE.md"; }
 }
 

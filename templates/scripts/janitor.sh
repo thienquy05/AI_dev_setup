@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Find leftovers that nothing needs; close them with --apply (docs/process/CLEANUP.md).
+# Find leftovers that nothing needs; close them with --apply (CLEANUP.md).
 # Usage: scripts/janitor.sh [--apply] [--system]
 # Never matches by name or port alone. By default it looks at this repo only and closes only:
 #   1. processes registered by run-bg.sh whose agent session has ended (or, owner unknown, older than the limit)
